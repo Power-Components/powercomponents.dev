@@ -127,6 +127,7 @@ The front-end sends grid state (`search`, `sortField`, `sortDirection`, `filters
 | `filters(array)` | List of `Filter*` components. |
 | `actions(Closure)` | `fn (object $row) => Button[]` — per-row action descriptors. |
 | `actionRules(Closure)` | `fn (object $row) => BaseRule[]` — conditional rules per row, action, or cell. |
+| `bulkActions(array)` | `Button[]` that act on the selected rows. See [Bulk Actions](/turbine/bulk-actions). |
 | `relationSearch(array)` | Search across model relationships, e.g. `['category' => ['name']]`. |
 | `searchMorphs(array)` | Search across polymorphic (`morphTo`) relationships. |
 | `transformQuery(Closure)` | Mutate the query before Turbine pipelines run. |
@@ -141,10 +142,11 @@ The front-end sends grid state (`search`, `sortField`, `sortDirection`, `filters
 | `toArray()` | Returns `$this->envelope()->all()`. |
 | `toResponse()` | Returns an `Illuminate\Http\JsonResponse`. |
 | `toPaginator()` | Returns Laravel's `AbstractPaginator` or `AbstractCursorPaginator`. |
+| `selectedQuery()` | Returns the rows the user selected as a query, for a [bulk action](/turbine/bulk-actions#run-the-action). |
 | `context()` | Builds the underlying `ArrayGridContext` for exports or low-level use. |
 
 ## Next Steps
 
 - Share one grid class across Livewire and Inertia in [Portable Grid Definitions](/turbine/portable-grid-definitions)
 - Learn the HTTP input and JSON DTOs in [Request & Response Envelope](/turbine/request-and-response)
-- Configure [Datasources & Columns](/turbine/datasources), [Filters & Power Search](/turbine/filters-and-power-search), and [Actions & Rules](/turbine/actions-and-rules)
+- Configure [Datasources & Columns](/turbine/datasources), [Filters & Power Search](/turbine/filters-and-power-search), [Actions & Rules](/turbine/actions-and-rules), and [Bulk Actions](/turbine/bulk-actions)

@@ -84,6 +84,8 @@ Existing `PowerGridComponent` classes are unchanged. `definition()` returns `nul
 
 Row actions are not pulled from the definition automatically. If the grid has them, add `Column::action()` in the definition's `columns()` and forward `actions()` / `actionRules()` on the Livewire component. PowerGrid requires an action column whenever `actions()` exists.
 
+`bulkActions()` only feeds the [JSON envelope](/turbine/bulk-actions). In a Livewire table, declare the bulk buttons in `header()`, as in [Bulk Actions](/powergrid/table-structure/bulk-actions).
+
 ## Inertia or REST Adapter
 
 ```php [app/Http/Controllers/ProductGridController.php]

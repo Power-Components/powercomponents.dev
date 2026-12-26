@@ -209,6 +209,7 @@ export default defineConfig({
             { text: 'Responsive Layout', link: '/powergrid/performance-and-look/responsive-layout' },
             { text: 'Auto-Refresh', link: '/powergrid/performance-and-look/auto-refresh' },
             { text: 'Defer Loading', link: '/powergrid/performance-and-look/defer-loading' },
+            { text: 'Virtual Scroll', link: '/powergrid/performance-and-look/virtual-scroll' },
           ],
         },
         {
@@ -250,6 +251,7 @@ export default defineConfig({
             { text: 'Datasources & Columns', link: '/turbine/datasources' },
             { text: 'Filters & Power Search', link: '/turbine/filters-and-power-search' },
             { text: 'Actions & Rules', link: '/turbine/actions-and-rules' },
+            { text: 'Bulk Actions', link: '/turbine/bulk-actions' },
             { text: 'Exports & Persistence', link: '/turbine/exports-and-persistence' },
           ],
         },

@@ -74,6 +74,7 @@ Every `Turbine` builder option has a matching property or method on `GridDefinit
 | `filters()` | `[]` | Filter components |
 | `actions(object $row)` | `[]` | Per-row `Button` list |
 | `actionRules(object $row)` | `[]` | Conditional rules per row or action |
+| `bulkActions()` | `[]` | `Button` list for the [selected rows](/turbine/bulk-actions) |
 | `relationSearch()` | `[]` | Searchable relation columns |
 | `searchMorphs()` | `[]` | Polymorphic search configuration |
 | `transformQuery(mixed $query)` | `$query` | Custom query adjustments |
@@ -115,6 +116,7 @@ Available execution methods on `GridDefinition`:
 - `$grid->toArray($request)` — returns the envelope as a plain PHP `array`
 - `$grid->toResponse($request)` — returns a `JsonResponse`
 - `$grid->toPaginator($request)` — returns the paginated rows directly
+- `$grid->selectedQuery($request)` — returns the [selected rows](/turbine/bulk-actions#run-the-action) as a query
 - `$grid->context($request)` — returns the `Context` (for example, to pass into `ExportEngine`)
 
 ## Consuming in Livewire PowerGrid
