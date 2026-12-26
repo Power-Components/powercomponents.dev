@@ -43,6 +43,7 @@ $descriptor->tag;        // 'a' (for route/link) or 'button'
 $descriptor->visible;    // true
 $descriptor->disabled;   // false
 $descriptor->attributes; // ['event' => ['type' => 'link', 'href' => '/users/1/edit', 'target' => '_self']]
+$descriptor->confirm;    // null, or ['message' => '...', 'prompt' => null]
 ```
 
 For dispatch actions, `attributes['event']` contains the structured intent (`['type' => 'dispatch', 'event' => 'deleteUser', 'params' => ['id' => 1]]`), and `ActionsResolver` strips any `wire:*` keys from `attributes` so the envelope stays framework-agnostic.
@@ -91,7 +92,7 @@ Turbine::make()
 | --- | --- | --- |
 | `RuleActions` | Named button (`new RuleActions('delete')`) | `hide()`, `slot()`, `setAttribute()`, `bladeComponent()` |
 | `RuleRows` | Entire table row | `setAttribute()`, `detailView()`, `showToggleable()`, `hideToggleable()`, `enableEditOnClick()`, `disableEditOnClick()`, `showToggleDetail()`, `hideToggleDetail()`, `firstOnPage()`, `lastOnPage()`, `alternating()` |
-| `RuleCheckbox` | Bulk selection checkbox | `hide()`, `disable()`, `setAttribute()` |
+| `RuleCheckbox` | [Bulk selection](/turbine/bulk-actions) checkbox | `hide()`, `disable()`, `setAttribute()` |
 | `RuleRadio` | Row radio input | `hide()`, `disable()`, `setAttribute()` |
 | `RuleToggleable` | Toggleable column (`new RuleToggleable('in_stock')`) | `hide()`, `show()` |
 | `RuleEditOnClick` | Inline editable column (`new RuleEditOnClick('name')`) | `disable()`, `enable()` |

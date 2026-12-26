@@ -24,6 +24,7 @@ Allowed client keys (`State::CLIENT_KEYS`):
 | `sortArray` | `array<string, string>` | `turbine[sortArray][name]=asc` |
 | `filters` | `array<string, mixed>` | `turbine[filters][name][type]=input_text&turbine[filters][name][value]=ada` |
 | `filterBuilder` | `array<string, mixed>` | Nested filter builder rules |
+| `selected` | `list<int \| string>` | `turbine[selected][]=1`. Read by `selectedQuery()` only, and never as a flat key. See [Bulk Actions](/turbine/bulk-actions#send-the-selection) |
 
 Pagination uses Laravel's standard `page` query parameter (configurable via `->pageName('p')` or `$pageName`).
 
@@ -130,13 +131,13 @@ Every response DTO is `final readonly` (or `readonly` for `ActionDescriptor`), i
 
 | Class | Key Properties |
 | --- | --- |
-| `GridResponse` | `data` (`array`), `meta` (`MetaResponse`), `columns` (`list<ColumnSchema>`), `filters` (`?list<FilterSchema>`), `actions` (`?array<string, list<ActionDescriptor>>`) |
+| `GridResponse` | `data` (`array`), `meta` (`MetaResponse`), `columns` (`list<ColumnSchema>`), `filters` (`?list<FilterSchema>`), `actions` (`?array<string, list<ActionDescriptor>>`), `bulkActions` (`?list<ActionDescriptor>`), `unselectable` (`?list<int\|string>`) |
 | `MetaResponse` | `pagination` (`PaginationResponse`), `sort` (`SortResponse`), `search` (`?string`), `filters` (`?array`), `filterBuilder` (`?array`), `setup` (`?array`) |
 | `PaginationResponse` | `currentPage`, `perPage`, `from`, `to`, `total`, `lastPage`, `nextCursor`, `prevCursor` |
 | `SortResponse` | `field`, `direction`, `multiSort`, `sortArray` |
 | `ColumnSchema` | `field`, `title`, `sortable`, `searchable`, `hidden`, `sticky` |
 | `FilterSchema` | `key`, `field`, `column`, `title`, `searchKey`, `searchExamples` |
-| `ActionDescriptor` | `id`, `label`, `icon`, `tag`, `visible`, `disabled`, `attributes` |
+| `ActionDescriptor` | `id`, `label`, `icon`, `tag`, `visible`, `disabled`, `attributes`, `confirm` |
 
 ```php
 $envelope = $grid->envelope($request);

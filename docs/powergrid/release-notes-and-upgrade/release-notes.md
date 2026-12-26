@@ -106,6 +106,10 @@ Row and header actions render as Blade on the server. `window.pgActions` and `wi
 
 `public string $groupBy = 'category_name'` shows rows under collapsible headers, one per value. See [Row Grouping](/powergrid/table-structure/row-grouping).
 
+### Virtual Scroll
+
+`PowerGrid::virtualScroll()` replaces pages with continuous scrolling and renders only the rows around the visible ones. Added in 7.6. See [Virtual Scroll](/powergrid/performance-and-look/virtual-scroll).
+
 ### Clickable Rows
 
 `rowUrl()` returns the URL a row opens on click. See [Clickable Rows](/powergrid/table-structure/rows#clickable-rows).

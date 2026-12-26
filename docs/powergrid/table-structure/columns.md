@@ -141,6 +141,10 @@ Column::make('Status', 'status')
     ]),
 ```
 
+::: tip DaisyUI
+Since PowerGrid 7.6, cells do not wrap on DaisyUI. They stay on one line, like on Tailwind and Flux, and the table scrolls sideways. To wrap a column again, use `bodyAttribute('whitespace-normal!')`. The `!` is needed because the theme sets `whitespace-nowrap` on the same cell. Do not use it with [Virtual Scroll](/powergrid/performance-and-look/virtual-scroll), where every row has the same height.
+:::
+
 Additional styling helpers:
 
 - `headerAttribute($class, $style)` and `bodyAttribute($class, $style)` apply HTML classes or inline styles to `<th>` / `<td>` cells.
